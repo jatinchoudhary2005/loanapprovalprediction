@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Admin Login - LoanPredict{% endblock %}
+{% block content %}
+<section class="lp-section d-flex align-items-center" style="min-height:70vh;">
+  <div class="container" style="max-width:420px;">
+    <div class="lp-card">
+      <h4 class="fw-bold text-center mb-1">Admin Login</h4>
+      <p class="lp-muted small text-center mb-4">Sign in to access the admin dashboard</p>
+      <form id="loginForm">
+        <div class="mb-3">
+          <label class="lp-form-label">Username</label>
+          <input type="text" class="form-control" name="username" required>
+        </div>
+        <div class="mb-3">
+          <label class="lp-form-label">Password</label>
+          <input type="password" class="form-control" name="password" required>
+        </div>
+        <button type="submit" class="btn btn-lp-primary w-100">Login</button>
+      </form>
+      <p class="small text-center lp-muted mt-3 mb-0">Default credentials: <code>admin / admin123</code></p>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+document.getElementById("loginForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const formData = new FormData(e.target);
+  const payload = Object.fromEntries(formData.entries());
+  const { ok, data } = await apiRequest("/login", { method: "POST", body: JSON.stringify(payload) });
+  if (ok && data.success) {
+    localStorage.setItem("lp-admin-token", data.token);
+    showToast("Login successful. Redirecting...", "success");
+    setTimeout(() => window.location.href = "/admin", 800);
+  } else {
+    showToast(data.message || "Login failed.", "error");
+  }
+});
+</script>
+{% endblock %}

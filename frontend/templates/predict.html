@@ -1,0 +1,201 @@
+{% extends "base.html" %}
+{% block title %}Predict Loan Approval - LoanPredict{% endblock %}
+{% block content %}
+
+<section class="lp-section pb-2">
+  <div class="container" style="max-width: 900px;">
+    <div class="text-center mb-4">
+      <h2 class="lp-section-title">Loan Approval Prediction</h2>
+      <p class="lp-section-sub mb-0">Fill in the details below to get an instant prediction</p>
+    </div>
+
+    <div class="lp-card">
+      <form id="loanForm" novalidate>
+        <div class="row g-3">
+
+          <div class="col-md-6">
+            <label class="lp-form-label">Applicant Name</label>
+            <input type="text" class="form-control" name="applicant_name" placeholder="e.g. Rahul Sharma" required>
+            <div class="invalid-feedback">Please enter the applicant's name.</div>
+          </div>
+          <div class="col-md-3">
+            <label class="lp-form-label">Age</label>
+            <input type="number" class="form-control" name="age" min="18" max="100" value="30" required>
+            <div class="invalid-feedback">Age must be between 18 and 100.</div>
+          </div>
+          <div class="col-md-3">
+            <label class="lp-form-label">Gender</label>
+            <select class="form-select" name="gender" required>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+            </select>
+          </div>
+
+          <div class="col-md-4">
+            <label class="lp-form-label">Married</label>
+            <select class="form-select" name="married" required>
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="lp-form-label">Dependents</label>
+            <select class="form-select" name="dependents" required>
+              <option value="0">0</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3+">3+</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="lp-form-label">Education</label>
+            <select class="form-select" name="education" required>
+              <option value="Graduate">Graduate</option>
+              <option value="Not Graduate">Not Graduate</option>
+            </select>
+          </div>
+
+          <div class="col-md-4">
+            <label class="lp-form-label">Employment Status</label>
+            <select class="form-select" name="employment_status" required>
+              <option value="Employed">Employed</option>
+              <option value="Self-Employed">Self-Employed</option>
+              <option value="Unemployed">Unemployed</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="lp-form-label">Self Employed</label>
+            <select class="form-select" name="self_employed" required>
+              <option value="No">No</option>
+              <option value="Yes">Yes</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="lp-form-label">Credit History</label>
+            <select class="form-select" name="credit_history" required>
+              <option value="1">1 - Good</option>
+              <option value="0">0 - Bad</option>
+            </select>
+          </div>
+
+          <div class="col-md-6">
+            <label class="lp-form-label">Applicant Income (₹ / month)</label>
+            <input type="number" class="form-control" name="applicant_income" min="0" placeholder="e.g. 6000" required>
+            <div class="invalid-feedback">Please enter a valid income.</div>
+          </div>
+          <div class="col-md-6">
+            <label class="lp-form-label">Coapplicant Income (₹ / month)</label>
+            <input type="number" class="form-control" name="coapplicant_income" min="0" value="0">
+          </div>
+
+          <div class="col-md-4">
+            <label class="lp-form-label">Loan Amount (in thousands ₹)</label>
+            <input type="number" class="form-control" name="loan_amount" min="1" placeholder="e.g. 120" required>
+            <div class="invalid-feedback">Please enter a valid loan amount.</div>
+          </div>
+          <div class="col-md-4">
+            <label class="lp-form-label">Loan Amount Term (months)</label>
+            <select class="form-select" name="loan_amount_term" required>
+              <option value="120">120</option>
+              <option value="180">180</option>
+              <option value="240">240</option>
+              <option value="300">300</option>
+              <option value="360" selected>360</option>
+              <option value="480">480</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="lp-form-label">Property Area</label>
+            <select class="form-select" name="property_area" required>
+              <option value="Urban">Urban</option>
+              <option value="Semiurban">Semiurban</option>
+              <option value="Rural">Rural</option>
+            </select>
+          </div>
+
+          <div class="col-md-3">
+            <label class="lp-form-label">Existing Loan</label>
+            <select class="form-select" name="existing_loan" required>
+              <option value="No">No</option>
+              <option value="Yes">Yes</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label class="lp-form-label">Monthly EMI (auto)</label>
+            <input type="number" class="form-control" name="monthly_emi" placeholder="Auto-calculated" min="0">
+          </div>
+          <div class="col-md-3">
+            <label class="lp-form-label">Savings (₹)</label>
+            <input type="number" class="form-control" name="savings" min="0" value="0">
+          </div>
+          <div class="col-md-3">
+            <label class="lp-form-label">Employment Years</label>
+            <input type="number" class="form-control" name="employment_years" min="0" max="50" value="2">
+          </div>
+
+          <div class="col-md-4">
+            <label class="lp-form-label">Credit Score <span class="lp-muted">(optional)</span></label>
+            <input type="number" class="form-control" name="credit_score" min="300" max="900" value="650">
+          </div>
+        </div>
+
+        <div class="d-flex gap-3 mt-4">
+          <button type="submit" class="btn btn-lp-primary flex-grow-1" id="predictBtn">Predict Loan Status →</button>
+          <button type="reset" class="btn btn-lp-outline" id="resetBtn">Reset</button>
+        </div>
+      </form>
+
+      <div id="loadingBox" class="text-center py-4 d-none">
+        <div class="lp-spinner"></div>
+        <p class="mt-3 lp-muted">Running prediction through the trained ML model...</p>
+      </div>
+    </div>
+
+    <!-- Prediction result panel -->
+    <div id="resultPanel" class="lp-card mt-4 d-none">
+      <div class="text-center">
+        <div id="resultIconCircle" class="result-icon-circle"></div>
+        <h3 id="resultStatusText" class="fw-bold"></h3>
+      </div>
+
+      <div class="probability-bar-wrap mt-3">
+        <div class="fw-semibold small text-uppercase lp-muted">Probability of Approval</div>
+        <div class="fs-3 fw-bold" id="resultProbability">--%</div>
+        <div class="probability-bar-track">
+          <div class="probability-bar-fill" id="resultProbabilityBar" style="width:0%;"></div>
+        </div>
+      </div>
+
+      <div class="row mt-4 g-3">
+        <div class="col-md-6">
+          <div class="lp-card h-100">
+            <h6 class="fw-bold mb-3">Submitted Information</h6>
+            <div id="applicantSummary" class="small"></div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="lp-card h-100">
+            <h6 class="fw-bold mb-3">Reasons Behind Prediction</h6>
+            <ul id="reasonsList" class="small ps-3 mb-0"></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="lp-card mt-3">
+        <h6 class="fw-bold mb-2">Recommendation</h6>
+        <p class="small mb-0" id="recommendationText"></p>
+      </div>
+
+      <div class="text-center mt-4">
+        <button class="btn btn-lp-outline" id="tryAgainBtn">Predict Another →</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/predict.js') }}"></script>
+{% endblock %}

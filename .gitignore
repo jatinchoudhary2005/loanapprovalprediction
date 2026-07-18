@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Flask
+instance/
+.env
+
+# Database
+backend/database.db
+*.sqlite3
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Model artifacts are checked in intentionally so the app runs out of the box.
+# If you'd rather regenerate them, uncomment the lines below:
+# models/*.pkl
+# models/metrics.json
+# charts/*.png

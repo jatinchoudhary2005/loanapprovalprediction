@@ -1,0 +1,9 @@
+{
+  "name": "loan-approval-prediction",
+  "version": "1.0.0",
+  "description": "Loan Approval Prediction - frontend uses server-rendered HTML/CSS/JS (Bootstrap 5 + Chart.js via CDN) as specified in the PRD, so there is no JS build step and no npm dependencies to install. This file is kept for tooling compatibility only. See README.md for the actual run instructions (Python/Flask).",
+  "private": true,
+  "scripts": {
+    "start": "echo 'This project has no JS build step. Run: python backend/app.py'"
+  }
+}

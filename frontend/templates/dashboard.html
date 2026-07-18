@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - LoanPredict{% endblock %}
+{% block content %}
+
+<section class="lp-section pb-2">
+  <div class="container">
+    <div class="mb-4">
+      <h2 class="lp-section-title mb-0">Dashboard</h2>
+      <p class="lp-section-sub">Prediction summary, model performance and EDA insights</p>
+    </div>
+
+    <!-- Stat cards -->
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-md-3">
+        <div class="stat-card"><div class="value text-indigo" id="dTotal">--</div><div class="label">Total Predictions</div></div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card"><div class="value" style="color:#22c55e" id="dApprovalPct">--%</div><div class="label">Approval Rate</div></div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card"><div class="value" style="color:#ef4444" id="dRejectionPct">--%</div><div class="label">Rejection Rate</div></div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card"><div class="value text-indigo" id="dAvgLoan">--</div><div class="label">Avg. Loan Amount</div></div>
+      </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-md-3">
+        <div class="stat-card"><div class="value text-indigo" id="dAvgIncome">--</div><div class="label">Avg. Applicant Income</div></div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card"><div class="value text-indigo" id="dCommonArea">--</div><div class="label">Most Common Area</div></div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card"><div class="value text-indigo" id="dCommonEdu">--</div><div class="label">Most Common Education</div></div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card"><div class="value text-indigo" id="dBestModel">--</div><div class="label">Best Model</div></div>
+      </div>
+    </div>
+
+    <!-- EDA charts -->
+    <h5 class="fw-bold mb-3">Exploratory Data Analysis</h5>
+    <div class="row g-3 mb-4">
+      <div class="col-md-4">
+        <div class="chart-card"><h6>Loan Status Distribution</h6><canvas id="chartLoanStatus" height="220"></canvas></div>
+      </div>
+      <div class="col-md-4">
+        <div class="chart-card"><h6>Education vs Approval</h6><canvas id="chartEducation" height="220"></canvas></div>
+      </div>
+      <div class="col-md-4">
+        <div class="chart-card"><h6>Property Area Distribution</h6><canvas id="chartProperty" height="220"></canvas></div>
+      </div>
+    </div>
+    <div class="row g-3 mb-4">
+      <div class="col-md-6">
+        <div class="chart-card"><h6>Applicant Income Distribution</h6><canvas id="chartIncome" height="220"></canvas></div>
+      </div>
+      <div class="col-md-6">
+        <div class="chart-card"><h6>Credit History Distribution</h6><canvas id="chartCredit" height="220"></canvas></div>
+      </div>
+    </div>
+
+    <!-- Model comparison -->
+    <h5 class="fw-bold mb-3">Model Comparison</h5>
+    <div class="row g-3 mb-4">
+      <div class="col-md-7">
+        <div class="chart-card">
+          <h6>Accuracy Comparison of Different ML Algorithms</h6>
+          <canvas id="chartModelComparison" height="260"></canvas>
+        </div>
+      </div>
+      <div class="col-md-5">
+        <div class="chart-card h-100">
+          <h6>Top Influencing Features</h6>
+          <canvas id="chartFeatureImportance" height="260"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="lp-card mb-5 text-center">
+      <span class="fs-5">⭐ Best Model: <strong id="bestModelBanner">--</strong></span>
+    </div>
+
+    <!-- Recent predictions -->
+    <h5 class="fw-bold mb-3">Recent Predictions</h5>
+    <div class="lp-card p-0 overflow-hidden mb-5">
+      <table class="table lp-table mb-0">
+        <thead><tr><th class="px-3 py-3">#</th><th>Applicant Income</th><th>Loan Amount</th><th>Prediction</th><th>Probability</th><th>Date</th></tr></thead>
+        <tbody id="recentPredictionsBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

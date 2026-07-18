@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% block title %}LoanPredict - Smart Loan Approval Prediction{% endblock %}
+{% block content %}
+
+<section class="lp-hero">
+  <div class="container">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-6">
+        <span class="lp-hero-badge">⚡ AI-Powered Loan Decisioning</span>
+        <h1>Smart Loan <span class="highlight">Approval Prediction</span></h1>
+        <p class="lead mt-3">Get an instant prediction on whether your loan will be <strong>Approved</strong> or <strong>Rejected</strong> using a trained Machine Learning model — with probability, confidence, and the reasons behind every decision.</p>
+        <div class="d-flex flex-wrap gap-3 mt-4">
+          <a href="/predict" class="btn btn-lp-primary">Get Started →</a>
+          <a href="/dashboard" class="btn btn-lp-outline">View Dashboard</a>
+        </div>
+        <div class="row mt-5 g-3">
+          <div class="col-6 col-md-3">
+            <div class="lp-feature-card"><div class="emoji">📊</div><div class="fw-semibold small">Accurate ML Model</div></div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="lp-feature-card"><div class="emoji">⚡</div><div class="fw-semibold small">Fast Prediction</div></div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="lp-feature-card"><div class="emoji">🔒</div><div class="fw-semibold small">Secure &amp; Reliable</div></div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="lp-feature-card"><div class="emoji">✨</div><div class="fw-semibold small">Easy To Use</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="lp-hero-art">
+          <div class="icon-big">📄✅</div>
+          <p class="mt-3 mb-0 fw-semibold text-indigo">Instant Loan Decisioning Engine</p>
+          <p class="lp-muted small">Powered by Random Forest / SVM / Logistic Regression</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lp-section lp-section-alt">
+  <div class="container text-center">
+    <h2 class="lp-section-title">Model Performance at a Glance</h2>
+    <p class="lp-section-sub">Trained and evaluated across 7 machine learning algorithms</p>
+    <div class="row g-4" id="landingModelStats">
+      <div class="col-6 col-md-3">
+        <div class="stat-card"><div class="value text-indigo" id="statBestAcc">--%</div><div class="label">Best Model Accuracy</div></div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card"><div class="value text-indigo" id="statTotalPreds">--</div><div class="label">Total Predictions</div></div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card"><div class="value text-indigo" id="statApprovalRate">--%</div><div class="label">Approval Rate</div></div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="stat-card"><div class="value text-indigo" id="statBestModelName">--</div><div class="label">Best Model</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lp-section">
+  <div class="container">
+    <div class="text-center">
+      <h2 class="lp-section-title">How It Works</h2>
+      <p class="lp-section-sub">From application to decision in four simple steps</p>
+    </div>
+    <div class="row g-4 text-center">
+      <div class="col-6 col-md-3">
+        <div class="lp-step-icon" style="background:#7c3aed;">📝</div>
+        <h6 class="fw-bold">1. Input Data</h6>
+        <p class="lp-muted small">User enters loan application details</p>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="lp-step-icon" style="background:#0ea5e9;">🗄️</div>
+        <h6 class="fw-bold">2. Preprocess</h6>
+        <p class="lp-muted small">Data is cleaned, encoded and scaled</p>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="lp-step-icon" style="background:#f97316;">🧠</div>
+        <h6 class="fw-bold">3. ML Model</h6>
+        <p class="lp-muted small">Model predicts loan approval status</p>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="lp-step-icon" style="background:#22c55e;">✅</div>
+        <h6 class="fw-bold">4. Result</h6>
+        <p class="lp-muted small">Prediction displayed with probability</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lp-section lp-section-alt">
+  <div class="container text-center">
+    <h2 class="lp-section-title">Ready to check your loan eligibility?</h2>
+    <p class="lp-section-sub">It only takes a minute — no signup required.</p>
+    <a href="/predict" class="btn btn-lp-primary btn-lg">Start Prediction →</a>
+  </div>
+</section>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+(async function loadLandingStats() {
+  try {
+    const [modelRes, dashRes] = await Promise.all([apiRequest("/model-info"), apiRequest("/dashboard")]);
+    if (modelRes.ok) {
+      const best = modelRes.data.data.best_model;
+      const acc = modelRes.data.data.models[best].accuracy * 100;
+      document.getElementById("statBestAcc").textContent = acc.toFixed(2) + "%";
+      document.getElementById("statBestModelName").textContent = best;
+    }
+    if (dashRes.ok) {
+      document.getElementById("statTotalPreds").textContent = dashRes.data.data.total_predictions;
+      document.getElementById("statApprovalRate").textContent = dashRes.data.data.approval_percentage + "%";
+    }
+  } catch (e) { console.error(e); }
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}About - LoanPredict{% endblock %}
+{% block content %}
+<section class="lp-section">
+  <div class="container" style="max-width: 900px;">
+    <h2 class="lp-section-title">About This Project</h2>
+    <p class="lp-section-sub">Loan Approval Prediction — an end-to-end Machine Learning web application</p>
+
+    <div class="lp-card mb-4">
+      <h5 class="fw-bold">Project Overview</h5>
+      <p class="small mb-0">Loan Approval Prediction System is an AI-powered web application that predicts whether a customer's loan application is likely to be approved or rejected based on financial and personal information. Instead of manually evaluating every application, the system uses a Machine Learning model trained on historical loan data to provide fast, consistent, and accurate predictions.</p>
+    </div>
+
+    <div class="row g-4 mb-4">
+      <div class="col-md-6">
+        <div class="lp-card h-100">
+          <h5 class="fw-bold">Technology Stack</h5>
+          <ul class="small mb-0">
+            <li>Python, Flask, Flask-CORS</li>
+            <li>Scikit-Learn, Pandas, NumPy</li>
+            <li>SQLite (MySQL-ready)</li>
+            <li>HTML, CSS, JavaScript, Bootstrap 5</li>
+            <li>Chart.js for visual analytics</li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="lp-card h-100">
+          <h5 class="fw-bold">Algorithms Used</h5>
+          <ul class="small mb-0">
+            <li>Logistic Regression</li>
+            <li>Decision Tree</li>
+            <li>Random Forest</li>
+            <li>Support Vector Machine (SVM)</li>
+            <li>K-Nearest Neighbors</li>
+            <li>Naive Bayes</li>
+            <li>Gradient Boosting</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="lp-card mb-4">
+      <h5 class="fw-bold">Machine Learning Workflow</h5>
+      <p class="small mb-0">Load Dataset → Handle Missing Values → Encode Categorical Variables → Normalize Numerical Features → Feature Engineering → Train/Test Split → Train Multiple Models → Evaluate Models → Save Best Model → Deploy → Predict.</p>
+    </div>
+
+    <div class="lp-card mb-4">
+      <h5 class="fw-bold">Dataset</h5>
+      <p class="small mb-0">A synthetically generated dataset (<code>dataset/loan_data.csv</code>) modeled on the classic Loan Prediction dataset structure, containing applicant demographic, financial, and credit-history fields with a realistic rule-based approval signal plus noise.</p>
+    </div>
+
+    <div class="lp-card">
+      <h5 class="fw-bold mb-3">Developer Details</h5>
+      <p class="small mb-1"><strong>Prepared By:</strong> Jatin Choudhary</p>
+      <p class="small mb-0"><strong>GitHub Repository:</strong> <a href="#" class="text-indigo">github.com/your-username/loan-approval-prediction</a></p>
+    </div>
+  </div>
+</section>
+{% endblock %}
